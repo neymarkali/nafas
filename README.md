@@ -23,6 +23,7 @@
 
 ## هيكل المشروع
 - `www/` : واجهة الويب (HTML/CSS/JS) + PWA.
-- `scripts/gen-icons.py` : توليد أيقونات Android.
+- `www/icons/icon.svg` : أيقونة التطبيق.
+- `scripts/gen-icons.py` : توليد أيقونات Android (بدون مصدر خارجي).
 - `capacitor.config.json` : إعدادات Capacitor.
 - `.github/workflows/` : بناء APK + نشر الويب.
