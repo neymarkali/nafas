@@ -39,7 +39,6 @@ function saveState() {
     const json = JSON.stringify(state);
     localStorage.setItem(STATE_KEY, json);
     localStorage.setItem(BACKUP_KEY, json);
-    // mirror to sessionStorage as third layer
     try { sessionStorage.setItem(BACKUP_KEY, json); } catch (_) {}
   } catch (e) { console.error('save failed', e); }
 }
@@ -80,7 +79,7 @@ const JOURNEY = [
   { at: 48 * 3600 * 1000, title: '48 ساعة', desc: 'نهايات الأعصاب تتعافى، حاسة التذوق والشم تحسنان', icon: '👃' },
   { at: 72 * 3600 * 1000, title: '72 ساعة', desc: 'القصبات الهوائية ترتخي، التنفس أسهل', icon: '🌬️' },
   { at: 2 * 7 * 86400 * 1000, title: '2 أسبوع', desc: 'الدورة الدموية تتحسن، المشي أسهل', icon: '🚶' },
-  { at: 1 * 30 * 86400 * 1000, title: '1 شهر', desc: 'السعال وت shortness of breath تتناقص', icon: '💪' },
+  { at: 1 * 30 * 86400 * 1000, title: '1 شهر', desc: 'السعال وضيق التنفس تتناقصان', icon: '💪' },
   { at: 3 * 30 * 86400 * 1000, title: '3 أشهر', desc: 'وظائف الرئة تتحسن حتى 30%', icon: '🫁' },
   { at: 9 * 30 * 86400 * 1000, title: '9 أشهر', desc: 'الرئات تطهر نفسها، طاقة أعلى', icon: '✨' },
   { at: 1 * 365 * 86400 * 1000, title: '1 سنة', desc: 'خطر أمراض القلب ينخفض للنصف', icon: '❤️‍🩹' },
@@ -132,7 +131,6 @@ function startJourney() {
 }
 function resetJourney() {
   if (!confirm('هل أنت متأكد من إعادة التعيين؟ (سيُحفظ نسخة احتياطية)')) return;
-  // backup first
   exportBackup();
   state = defaultState();
   saveState();
@@ -161,7 +159,6 @@ function updateBody() {
   $('#bodyStage').textContent = labels[stage];
   $('#bodyFill').style.width = pct + '%';
   $('#bodyPct').textContent = Math.round(pct) + '%';
-  // animate ring
   const ring = $('#progressRing');
   if (ring) {
     const circ = 2 * Math.PI * 52;
@@ -434,7 +431,6 @@ function init() {
   setInterval(updateCounter, 1000);
   setInterval(() => { updateBody(); renderJourney(); renderRewards(); renderMilestones(); }, 60000);
 
-  // service worker
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
