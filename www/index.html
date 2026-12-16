@@ -3,249 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0b1915">
+<meta name="theme-color" content="#07130f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="نَفَس">
+<meta name="description" content="نَفَس - رفيق التعافي: تطبيق لمساعدة you على الإقلاع عن التدخين.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icons/icon-512.png">
+<link rel="apple-touch-icon" href="./icons/icon-512.png">
 <title>نَفَس - رفيق التعافي</title>
-<style>
-  :root {
-    --bg: #0b1915;
-    --bg2: #0f231c;
-    --card: #12261f;
-    --card2: #17332a;
-    --gold: #e5b94c;
-    --emerald: #27c485;
-    --emerald2: #1fa86f;
-    --text: #e8f1ec;
-    --muted: #8fa89d;
-    --danger: #e05a5a;
-    --ring: rgba(39,196,133,0.25);
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    font-family: "Segoe UI", "Tahoma", system-ui, -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    min-height: 100dvh;
-    overflow-x: hidden;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .app {
-    max-width: 480px;
-    margin: 0 auto;
-    min-height: 100vh;
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    padding-bottom: 74px;
-  }
-  header {
-    padding: 18px 20px 8px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .logo {
-    font-size: 22px;
-    font-weight: 800;
-    color: var(--gold);
-    letter-spacing: 1px;
-  }
-  .logo span { color: var(--emerald); }
-  .subtitle { font-size: 12px; color: var(--muted); }
-  main { flex: 1; padding: 8px 16px 16px; }
-  .card {
-    background: linear-gradient(160deg, var(--card), var(--card2));
-    border: 1px solid rgba(39,196,133,0.12);
-    border-radius: 18px;
-    padding: 18px;
-    margin-bottom: 14px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-  }
-  .card h3 {
-    margin: 0 0 10px;
-    font-size: 16px;
-    color: var(--gold);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .muted { color: var(--muted); font-size: 13px; }
-  .btn {
-    background: linear-gradient(135deg, var(--emerald), var(--emerald2));
-    color: #062018;
-    border: none;
-    border-radius: 12px;
-    padding: 12px 18px;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    width: 100%;
-    transition: transform .15s ease, opacity .15s;
-  }
-  .btn:active { transform: scale(0.97); }
-  .btn.secondary {
-    background: transparent;
-    border: 1px solid var(--emerald);
-    color: var(--emerald);
-  }
-  .btn.gold {
-    background: linear-gradient(135deg, var(--gold), #c99a30);
-    color: #2a1f00;
-  }
-  .btn.danger {
-    background: transparent;
-    border: 1px solid var(--danger);
-    color: var(--danger);
-  }
-  .btn.small { padding: 8px 12px; font-size: 13px; width: auto; }
-  .row { display: flex; gap: 10px; }
-  .row > * { flex: 1; }
-
-  /* Counter */
-  .counter-wrap { text-align: center; }
-  .ring-box { position: relative; width: 200px; height: 200px; margin: 0 auto 14px; }
-  .ring { width: 100%; height: 100%; transform: rotate(-90deg); }
-  .ring-bg { fill: none; stroke: rgba(255,255,255,0.06); stroke-width: 10; }
-  .ring-fg { fill: none; stroke: url(#ringGrad); stroke-width: 10; stroke-linecap: round;
-    transition: stroke-dashoffset .6s ease; }
-  .ring-center {
-    position: absolute; inset: 0; display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-  }
-  .ring-time { font-size: 20px; font-weight: 800; color: var(--text); letter-spacing: 1px; }
-  .ring-label { font-size: 11px; color: var(--muted); margin-top: 4px; }
-  .counter-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0;
-  }
-  .counter-cell {
-    background: rgba(0,0,0,0.25); border-radius: 12px; padding: 10px 4px; text-align: center;
-  }
-  .counter-cell .num { font-size: 26px; font-weight: 800; color: var(--emerald); }
-  .counter-cell .lbl { font-size: 11px; color: var(--muted); }
-
-  /* Body card */
-  .body-indicator {
-    display: flex; align-items: center; gap: 12px; margin: 10px 0;
-    background: rgba(39,196,133,0.08); border-radius: 12px; padding: 12px;
-  }
-  .body-icon {
-    width: 46px; height: 46px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--emerald), var(--gold));
-    display: flex; align-items: center; justify-content: center;
-    font-size: 22px; flex-shrink: 0;
-  }
-  .progress-bar { height: 8px; background: rgba(255,255,255,0.08); border-radius: 8px; overflow: hidden; margin-top: 8px; }
-  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--emerald), var(--gold)); border-radius: 8px; transition: width .6s ease; }
-
-  /* Tabs */
-  .tabs {
-    position: fixed; bottom: 0; left: 0; right: 0;
-    max-width: 480px; margin: 0 auto;
-    background: rgba(11,25,21,0.95); backdrop-filter: blur(12px);
-    border-top: 1px solid rgba(39,196,133,0.15);
-    display: flex; z-index: 50;
-  }
-  .tab {
-    flex: 1; padding: 10px 4px 12px; text-align: center; cursor: pointer;
-    color: var(--muted); font-size: 12px; border: none; background: transparent;
-  }
-  .tab.active { color: var(--gold); }
-  .tab .ico { font-size: 20px; display: block; margin-bottom: 2px; }
-
-  .view { display: none; }
-  .view.active { display: block; }
-
-  /* Journey */
-  .milestone {
-    display: flex; gap: 12px; padding: 12px; border-radius: 12px;
-    background: rgba(0,0,0,0.2); margin-bottom: 8px;
-    border-right: 3px solid transparent;
-  }
-  .milestone.done { border-right-color: var(--emerald); opacity: 0.7; }
-  .milestone.current { border-right-color: var(--gold); background: rgba(229,185,76,0.08); }
-  .milestone .ms-time { font-size: 12px; color: var(--gold); font-weight: 700; min-width: 70px; }
-  .milestone .ms-title { font-size: 14px; font-weight: 700; }
-  .milestone .ms-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-  /* Rewards */
-  .reward {
-    display: flex; align-items: center; gap: 10px; padding: 12px;
-    background: rgba(0,0,0,0.2); border-radius: 12px; margin-bottom: 8px;
-  }
-  .reward .rname { flex: 1; }
-  .reward .rcost { color: var(--gold); font-weight: 700; font-size: 13px; }
-  .reward.claimed { opacity: 0.5; text-decoration: line-through; }
-  .savings-box {
-    text-align: center; padding: 16px; border-radius: 14px;
-    background: linear-gradient(135deg, rgba(39,196,133,0.15), rgba(229,185,76,0.1));
-    margin-bottom: 12px;
-  }
-  .savings-num { font-size: 34px; font-weight: 800; color: var(--emerald); }
-  .form-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
-  .form-row input, .form-row select {
-    flex: 1; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1);
-    color: var(--text); border-radius: 10px; padding: 10px; font-size: 14px;
-    font-family: inherit;
-  }
-  .form-row label { font-size: 12px; color: var(--muted); min-width: 90px; }
-
-  /* Emergency modal */
-  .modal-overlay {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 100;
-    display: none; align-items: center; justify-content: center; padding: 20px;
-  }
-  .modal-overlay.show { display: flex; }
-  .modal {
-    background: var(--card); border-radius: 20px; padding: 24px; width: 100%;
-    max-width: 400px; text-align: center; border: 1px solid rgba(39,196,133,0.2);
-  }
-  .breath-circle {
-    width: 160px; height: 160px; border-radius: 50%; margin: 16px auto;
-    background: radial-gradient(circle, var(--emerald), #0b3a2a);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 40px; font-weight: 800; color: #fff;
-    transition: transform 4s ease-in-out;
-    box-shadow: 0 0 40px rgba(39,196,133,0.4);
-  }
-  .breath-circle.inhale { transform: scale(1.25); }
-  .breath-circle.exhale { transform: scale(0.85); }
-  .breath-phase { font-size: 18px; color: var(--gold); font-weight: 700; min-height: 26px; }
-  .fab {
-    position: fixed; bottom: 86px; left: 16px; z-index: 60;
-    width: 56px; height: 56px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--danger), #a83232);
-    color: #fff; border: none; font-size: 24px; cursor: pointer;
-    box-shadow: 0 6px 20px rgba(224,90,90,0.4);
-  }
-  .hidden { display: none !important; }
-  .toast {
-    position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
-    background: var(--emerald); color: #062018; padding: 10px 18px;
-    border-radius: 12px; font-weight: 700; z-index: 200; opacity: 0;
-    transition: opacity .3s; pointer-events: none;
-  }
-  .toast.show { opacity: 1; }
-  .info-list { list-style: none; padding: 0; margin: 0; }
-  .info-list li { padding: 6px 0; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.05); }
-  .info-list li:last-child { border-bottom: none; }
-  .edit-time { margin-top: 12px; }
-  .edit-time input { width: 100%; }
-  .small-note { font-size: 11px; color: var(--muted); margin-top: 6px; }
-</style>
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+<div class="orb o3"></div>
+
 <div class="app">
   <header>
     <div>
       <div class="logo">نَ<span>فَس</span></div>
       <div class="subtitle">رفيق التعافي</div>
     </div>
-    <div class="muted" id="headerDays">0 يوم</div>
+    <div class="header-right">
+      <div class="header-days" id="headerDays">0 يوم</div>
+    </div>
   </header>
 
   <main>
-    <!-- HOME VIEW -->
     <section class="view active" id="viewHome">
       <div class="card counter-wrap">
         <h3>⏱️ عدّاد التعافي</h3>
@@ -281,7 +66,7 @@
             <button class="btn secondary small" id="btnApplyTime">تطبيق</button>
             <button class="btn danger small" id="btnReset">إعادة ضبط</button>
           </div>
-          <div class="small-note">يتم الحفظ تلقائياً في الجهاز.</div>
+          <div class="small-note">يتم الحفظ تلقائياً في الجهاز + نسخة احتياطية.</div>
         </div>
       </div>
 
@@ -290,38 +75,49 @@
         <div class="body-indicator">
           <div class="body-icon" id="bodyIcon">🌱</div>
           <div style="flex:1;">
-            <div style="font-weight:700;" id="bodyTitle">ابدأ رحلتك</div>
-            <div class="muted" id="bodyDesc">اضغط "ابدأ الآن" لبدء متابعة التعافي.</div>
+            <div class="body-title" id="bodyTitle">ابدأ رحلتك</div>
+            <div class="body-desc" id="bodyDesc">اضغط "ابدأ الآن" لبدء متابعة التعافي.</div>
           </div>
         </div>
-        <div class="muted" style="margin-top:8px;">المحطة التالية: <span id="nextMilestoneName" style="color:var(--gold);">—</span></div>
+        <div class="muted" style="margin-top:10px;">المحطة التالية: <span id="nextMilestoneName" style="color:var(--gold);font-weight:700;">—</span></div>
         <div class="progress-bar"><div class="progress-fill" id="bodyProgress" style="width:0%"></div></div>
         <div class="small-note" id="bodyTimeLeft">—</div>
       </div>
 
-      <div class="card">
+      <div class="card tip-card">
         <h3>💡 نصيحة اليوم</h3>
         <p class="muted" id="tipText">شرب الماء يساعد على طرد النيكوتين من الجسم.</p>
       </div>
+
+      <div class="card">
+        <h3>🛡️ حماية البيانات</h3>
+        <p class="muted" style="margin-bottom:10px;">إذا حُذف التطبيق بالخطأ، يمكنك استعادة بياناتك عبر النسخة الاحتياطية.</p>
+        <div class="backup-box">
+          <button class="btn secondary small" id="btnExport">تصدير JSON</button>
+          <button class="btn secondary small" id="btnImport">استيراد JSON</button>
+          <button class="btn secondary small" id="btnCopyBackup">نسخ رمز</button>
+          <button class="btn secondary small" id="btnRestoreCode">استعادة من رمز</button>
+        </div>
+        <input type="file" id="importFile" accept="application/json" style="display:none;">
+        <div class="small-note">احفظ ملف النسخة الاحتياطية أو الرمز في مكان آمن.</div>
+      </div>
     </section>
 
-    <!-- JOURNEY VIEW -->
     <section class="view" id="viewJourney">
       <div class="card">
         <h3>🗺️ رحلة التعافي (20 دقيقة → 90 يوم)</h3>
         <p class="muted">تتبع التغيرات في جسمك مع مرور الوقت.</p>
-        <div id="journeyList"></div>
+        <div id="journeyList" class="journey-list"></div>
       </div>
     </section>
 
-    <!-- REWARDS VIEW -->
     <section class="view" id="viewRewards">
       <div class="card">
         <h3>💰 التوفير المالي</h3>
         <div class="savings-box">
-          <div class="muted">إجمالي المبلغ الموفّر</div>
-          <div class="savings-num" id="totalSaved">0</div>
-          <div class="muted" id="savedCurrency">ريال</div>
+          <div class="savings-label">إجمالي المبلغ الموفّر</div>
+          <div class="savings-num" id="totalSaved" data-val="0">0.00</div>
+          <div class="savings-label" id="savedCurrency">ريال</div>
         </div>
         <div class="form-row"><label>سجائر يومياً</label><input type="number" id="cigPerDay" min="1" value="20"></div>
         <div class="form-row"><label>سعر العلبة</label><input type="number" id="packPrice" min="0" step="0.01" value="25"></div>
@@ -334,13 +130,16 @@
             <option value="درهم">درهم</option>
           </select>
         </div>
-        <div class="small-note">المتاح للصرف: <span id="availableFunds" style="color:var(--emerald);font-weight:700;">0</span></div>
+        <div class="available-funds">
+          <span>المتاح للصرف</span>
+          <strong id="availableFunds">0</strong>
+        </div>
       </div>
 
       <div class="card">
         <h3>🎁 المكافآت</h3>
         <div id="rewardsList"></div>
-        <div style="margin-top:10px;">
+        <div style="margin-top:12px;">
           <div class="form-row"><label>اسم مكافأة</label><input type="text" id="newRewardName" placeholder="مثال: عشاء فاخر"></div>
           <div class="form-row"><label>التكلفة</label><input type="number" id="newRewardCost" min="1" step="0.01" placeholder="0"></div>
           <button class="btn secondary" id="btnAddReward">إضافة مكافأة مخصصة</button>
@@ -362,7 +161,11 @@
   <div class="modal">
     <h3 style="color:var(--danger);margin:0 0 6px;">🆘 طوارئ الرغبة</h3>
     <p class="muted">تنفس مع الدائرة. شهيق 4 ثوانٍ، زفير 6 ثوانٍ.</p>
-    <div class="breath-circle" id="breathCircle">60</div>
+    <div class="breath-wrap">
+      <div class="breath-ring"></div>
+      <div class="breath-ring r2"></div>
+      <div class="breath-circle" id="breathCircle">60</div>
+    </div>
     <div class="breath-phase" id="breathPhase">استعد...</div>
     <div class="progress-bar" style="margin:12px 0;"><div class="progress-fill" id="breathProgress" style="width:100%"></div></div>
     <div class="row" style="margin-top:12px;">
@@ -373,368 +176,16 @@
 </div>
 
 <div class="toast" id="toast"></div>
+<canvas id="confetti"></canvas>
 
-<script>
-(function(){
-  const STORAGE_KEY = 'nafas_state_v1';
-  const defaultState = {
-    quitTime: null,
-    cigPerDay: 20,
-    packPrice: 25,
-    cigPerPack: 20,
-    currency: 'ريال',
-    rewards: [
-      { id: 1, name: 'وجبة فاخرة', cost: 50, claimed: false },
-      { id: 2, name: 'رحلة قصيرة', cost: 200, claimed: false },
-      { id: 3, name: 'هاتف جديد', cost: 1000, claimed: false }
-    ],
-    nextRewardId: 4
-  };
+<div class="install-banner" id="installBanner">
+  <span>ثبّت "نَفَس" على جهازك</span>
+  <div style="display:flex;gap:8px;">
+    <button class="btn small gold" id="btnInstall">تثبيت</button>
+    <button class="btn small secondary" id="btnDismissInstall">لاحقاً</button>
+  </div>
+</div>
 
-  let state = loadState();
-
-  function loadState(){
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if(raw){ return Object.assign({}, defaultState, JSON.parse(raw)); }
-    } catch(e){}
-    return JSON.parse(JSON.stringify(defaultState));
-  }
-  function saveState(){
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
-  }
-
-  // Milestones: time in minutes
-  const milestones = [
-    { t: 0, icon: '🌱', title: 'البداية', desc: 'لقد اتخذت القرار. كل دقيقة counts.' },
-    { t: 20, icon: '❤️', title: '20 دقيقة', desc: 'ينخفض ضغط الدم ومعدل ضربات القلب إلى مستويات طبيعية.' },
-    { t: 8*60, icon: '🫁', title: '8 ساعات', desc: 'مستوى أول أكسيد الكربون في الدم يعود إلى طبيعية.' },
-    { t: 24*60, icon: '🫀', title: '24 ساعة', desc: 'خطر النوبة القلبية يبدأ في الانخفاض.' },
-    { t: 48*60, icon: '👃', title: '48 ساعة', desc: ' terminations عصبية تتجدد؛ تحسّن حاسة الشم والذوق.' },
-    { t: 72*60, icon: '🌬️', title: '72 ساعة', desc: 'القصبات الهوائية ترتخي؛ سعة الرئتين تزداد.' },
-    { t: 14*24*60, icon: '🚶', title: '2-3 أسابيع', desc: 'الدورة الدموية تتحسن؛ المشي يصبح أسهل.' },
-    { t: 30*24*60, icon: '😮‍💨', title: '1 شهر', desc: 'السعال وضيق التنفس يتناقصان.' },
-    { t: 365*24*60, icon: '🛡️', title: '1 سنة', desc: 'خطر أمراض القلب ينخفض إلى النصف.' },
-    { t: 5*365*24*60, icon: '🧠', title: '5 سنوات', desc: 'خطر السكتة الدماغية يساوي غير المدخن.' },
-    { t: 10*365*24*60, icon: '🫁', title: '10 سنوات', desc: 'خطر سرطان الرئة ينخفض إلى النصف.' },
-    { t: 15*365*24*60, icon: '🏆', title: '15 سنة', desc: 'خطر أمراض القلب يساوي غير المدخن.' }
-  ];
-
-  const tips = [
-    'شرب الماء يساعد على طرد النيكوتين من الجسم.',
-    'امضغ العلكة sans sucre عند الرغبة في التدخين.',
-    'تجنب محفزات التدخين مثل القهوة في الأيام الأولى.',
-    'المشي 10 دقائق يقلل الرغبة في التدخين.',
-    'أعلم أصدقاءك بقرارك للحصول على الدعم.',
-    'الرغبة في التدخين تستمر 3-5 دقائق فقط.'
-  ];
-
-  function formatDT(ts){
-    const d = new Date(ts);
-    const pad = n => String(n).padStart(2,'0');
-    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-  }
-
-  function toast(msg){
-    const t = document.getElementById('toast');
-    t.textContent = msg; t.classList.add('show');
-    setTimeout(()=>t.classList.remove('show'), 2200);
-  }
-
-  function elapsedMs(){
-    if(!state.quitTime) return 0;
-    return Math.max(0, Date.now() - state.quitTime);
-  }
-
-  function updateCounter(){
-    const ms = elapsedMs();
-    const totalSec = Math.floor(ms/1000);
-    const days = Math.floor(totalSec/86400);
-    const hours = Math.floor((totalSec%86400)/3600);
-    const mins = Math.floor((totalSec%3600)/60);
-    const secs = totalSec%60;
-    document.getElementById('cDays').textContent = days;
-    document.getElementById('cHours').textContent = hours;
-    document.getElementById('cMins').textContent = mins;
-    document.getElementById('cSecs').textContent = secs;
-    document.getElementById('ringTime').textContent = `${String(days).padStart(2,'0')}:${String(hours).padStart(2,'0')}:${String(mins).padStart(2,'0')}`;
-    document.getElementById('headerDays').textContent = days + ' يوم';
-
-    // ring progress to next milestone
-    const minsElapsed = ms/60000;
-    let idx = 0;
-    for(let i=0;i<milestones.length;i++){
-      if(minsElapsed >= milestones[i].t) idx = i; else break;
-    }
-    const cur = milestones[idx];
-    const next = milestones[idx+1];
-    const ringLabel = document.getElementById('ringLabel');
-    if(!state.quitTime){
-      ringLabel.textContent = 'ابدأ رحلتك';
-    } else if(!next){
-      ringLabel.textContent = 'أتممت الرحلة! 🏆';
-    } else {
-      ringLabel.textContent = 'إلى ' + next.title;
-    }
-
-    // body card
-    updateBodyCard(minsElapsed, cur, next, ms);
-
-    // ring dashoffset
-    const fg = document.getElementById('ringFg');
-    const C = 2*Math.PI*52;
-    fg.setAttribute('stroke-dasharray', C);
-    let prog = 0;
-    if(state.quitTime && next){
-      const span = next.t - cur.t;
-      const done = minsElapsed - cur.t;
-      prog = Math.min(1, Math.max(0, done/span));
-    } else if(state.quitTime && !next){
-      prog = 1;
-    }
-    fg.setAttribute('stroke-dashoffset', C*(1-prog));
-
-    renderJourney(minsElapsed);
-  }
-
-  function updateBodyCard(minsElapsed, cur, next, ms){
-    const icon = document.getElementById('bodyIcon');
-    const title = document.getElementById('bodyTitle');
-    const desc = document.getElementById('bodyDesc');
-    const nextName = document.getElementById('nextMilestoneName');
-    const prog = document.getElementById('bodyProgress');
-    const timeLeft = document.getElementById('bodyTimeLeft');
-
-    if(!state.quitTime){
-      icon.textContent = '🌱';
-      title.textContent = 'ابدأ رحلتك';
-      desc.textContent = 'اضغط "ابدأ الآن" لبدء متابعة التعافي.';
-      nextName.textContent = milestones[1].title;
-      prog.style.width = '0%';
-      timeLeft.textContent = '—';
-      return;
-    }
-    icon.textContent = cur.icon;
-    title.textContent = cur.title;
-    desc.textContent = cur.desc;
-    if(next){
-      nextName.textContent = next.title;
-      const span = next.t - cur.t;
-      const done = minsElapsed - cur.t;
-      const p = Math.min(100, Math.max(0, (done/span)*100));
-      prog.style.width = p + '%';
-      const remaining = (next.t - minsElapsed)*60000;
-      timeLeft.textContent = 'الوقت المتبقي: ' + formatDuration(remaining);
-    } else {
-      nextName.textContent = 'أتممت جميع المراحل 🏆';
-      prog.style.width = '100%';
-      timeLeft.textContent = 'لقد وصلت إلى 15 سنة من التعافي!';
-    }
-  }
-
-  function formatDuration(ms){
-    if(ms<=0) return '0';
-    const totalSec = Math.floor(ms/1000);
-    const d = Math.floor(totalSec/86400);
-    const h = Math.floor((totalSec%86400)/3600);
-    const m = Math.floor((totalSec%3600)/60);
-    if(d>0) return `${d} يوم ${h} ساعة`;
-    if(h>0) return `${h} ساعة ${m} دقيقة`;
-    return `${m} دقيقة`;
-  }
-
-  function renderJourney(minsElapsed){
-    const list = document.getElementById('journeyList');
-    let html = '';
-    milestones.forEach((m, i) => {
-      let cls = '';
-      if(minsElapsed >= m.t){
-        if(i === milestones.length-1 || minsElapsed < milestones[i+1].t) cls = 'current';
-        else cls = 'done';
-      }
-      // mark done for all before current
-      html += `<div class="milestone ${cls}">
-        <div class="ms-time">${m.title}</div>
-        <div>
-          <div class="ms-title">${m.icon} ${m.title}</div>
-          <div class="ms-desc">${m.desc}</div>
-        </div>
-      </div>`;
-    });
-    list.innerHTML = html;
-  }
-
-  // Rewards
-  function dailySavings(){
-    const cigPerDay = parseFloat(state.cigPerDay) || 0;
-    const packPrice = parseFloat(state.packPrice) || 0;
-    const cigPerPack = parseFloat(state.cigPerPack) || 20;
-    if(cigPerPack<=0) return 0;
-    return (cigPerDay / cigPerPack) * packPrice;
-  }
-  function totalSavedAmount(){
-    const days = elapsedMs()/(1000*60*60*24);
-    return dailySavings() * days;
-  }
-  function spentAmount(){
-    return state.rewards.filter(r=>r.claimed).reduce((s,r)=>s+r.cost,0);
-  }
-  function availableFunds(){
-    return Math.max(0, totalSavedAmount() - spentAmount());
-  }
-
-  function renderRewards(){
-    document.getElementById('cigPerDay').value = state.cigPerDay;
-    document.getElementById('packPrice').value = state.packPrice;
-    document.getElementById('cigPerPack').value = state.cigPerPack;
-    document.getElementById('currency').value = state.currency;
-    const ts = totalSavedAmount();
-    document.getElementById('totalSaved').textContent = ts.toFixed(2);
-    document.getElementById('savedCurrency').textContent = state.currency;
-    document.getElementById('availableFunds').textContent = availableFunds().toFixed(2) + ' ' + state.currency;
-
-    const list = document.getElementById('rewardsList');
-    let html = '';
-    state.rewards.forEach(r => {
-      const canClaim = !r.claimed && availableFunds() >= r.cost;
-      html += `<div class="reward ${r.claimed?'claimed':''}">
-        <div class="rname">${r.name}</div>
-        <div class="rcost">${r.cost} ${state.currency}</div>
-        ${r.claimed
-          ? '<span class="muted">تم الحصول</span>'
-          : `<button class="btn small gold" data-claim="${r.id}" ${canClaim?'':'disabled'}>استحقاق</button>`}
-      </div>`;
-    });
-    list.innerHTML = html;
-    list.querySelectorAll('[data-claim]').forEach(btn=>{
-      btn.addEventListener('click', ()=>{
-        const id = parseInt(btn.getAttribute('data-claim'));
-        const rw = state.rewards.find(x=>x.id===id);
-        if(rw && !rw.claimed && availableFunds()>=rw.cost){
-          rw.claimed = true;
-          saveState();
-          toast('🎉 مبروك! حصلت على ' + rw.name);
-          renderRewards();
-        }
-      });
-    });
-  }
-
-  // Events
-  document.getElementById('btnStart').addEventListener('click', ()=>{
-    state.quitTime = Date.now();
-    saveState();
-    toast('بدأت رحلتك! 🌱');
-    updateCounter();
-  });
-
-  document.getElementById('btnApplyTime').addEventListener('click', ()=>{
-    const v = document.getElementById('lastSmokeInput').value;
-    if(!v){ toast('اختر وقتاً'); return; }
-    const ts = new Date(v).getTime();
-    if(isNaN(ts)){ toast('وقت غير صالح'); return; }
-    state.quitTime = ts;
-    saveState();
-    toast('تم تحديث الوقت');
-    updateCounter();
-  });
-
-  document.getElementById('btnReset').addEventListener('click', ()=>{
-    if(!confirm('إعادة ضبط كل البيانات؟')) return;
-    state.quitTime = null;
-    saveState();
-    updateCounter();
-    toast('تمت إعادة الضبط');
-  });
-
-  // sync inputs
-  ['cigPerDay','packPrice','cigPerPack'].forEach(id=>{
-    document.getElementById(id).addEventListener('change', (e)=>{
-      if(id==='cigPerDay') state.cigPerDay = e.target.value;
-      if(id==='packPrice') state.packPrice = e.target.value;
-      if(id==='cigPerPack') state.cigPerPack = e.target.value;
-      saveState(); renderRewards();
-    });
-  });
-  document.getElementById('currency').addEventListener('change', (e)=>{
-    state.currency = e.target.value; saveState(); renderRewards();
-  });
-
-  document.getElementById('btnAddReward').addEventListener('click', ()=>{
-    const name = document.getElementById('newRewardName').value.trim();
-    const cost = parseFloat(document.getElementById('newRewardCost').value);
-    if(!name || isNaN(cost) || cost<=0){ toast('أدخل اسم وتكلفة'); return; }
-    state.rewards.push({ id: state.nextRewardId++, name, cost, claimed: false });
-    document.getElementById('newRewardName').value = '';
-    document.getElementById('newRewardCost').value = '';
-    saveState();
-    renderRewards();
-    toast('تمت إضافة المكافأة');
-  });
-
-  // Tabs
-  document.querySelectorAll('.tab').forEach(tab=>{
-    tab.addEventListener('click', ()=>{
-      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-      tab.classList.add('active');
-      const v = tab.getAttribute('data-view');
-      document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
-      document.getElementById(v).classList.add('active');
-      if(v==='viewRewards') renderRewards();
-    });
-  });
-
-  // Emergency modal
-  const modal = document.getElementById('modalEmergency');
-  document.getElementById('fabEmergency').addEventListener('click', ()=>{ modal.classList.add('show'); });
-  document.getElementById('btnCloseBreath').addEventListener('click', ()=>{ stopBreath(); modal.classList.remove('show'); });
-
-  let breathTimer = null;
-  let breathRemaining = 60;
-  let breathPhaseTime = 0;
-  let breathPhase = 'inhale'; // inhale/exhale
-  function startBreath(){
-    breathRemaining = 60;
-    const circle = document.getElementById('breathCircle');
-    const phaseEl = document.getElementById('breathPhase');
-    const prog = document.getElementById('breathProgress');
-    circle.textContent = breathRemaining;
-    phaseEl.textContent = 'شهيق...';
-    circle.classList.remove('exhale'); circle.classList.add('inhale');
-    if(breathTimer) clearInterval(breathTimer);
-    breathTimer = setInterval(()=>{
-      breathRemaining--;
-      if(breathRemaining<=0){
-        circle.textContent = '0';
-        phaseEl.textContent = 'أحسنت! 🎉';
-        stopBreath();
-        return;
-      }
-      circle.textContent = breathRemaining;
-      prog.style.width = (breathRemaining/60*100) + '%';
-      // phase cycle: inhale 4s, exhale 6s => 10s cycle
-      const cyclePos = (60 - breathRemaining) % 10;
-      if(cyclePos < 4){
-        if(breathPhase!=='inhale'){ breathPhase='inhale'; phaseEl.textContent='شهيق...'; circle.classList.remove('exhale'); circle.classList.add('inhale'); }
-      } else {
-        if(breathPhase!=='exhale'){ breathPhase='exhale'; phaseEl.textContent='زفير...'; circle.classList.remove('inhale'); circle.classList.add('exhale'); }
-      }
-    }, 1000);
-  }
-  function stopBreath(){ if(breathTimer){ clearInterval(breathTimer); breathTimer=null; } }
-  document.getElementById('btnStartBreath').addEventListener('click', startBreath);
-
-  // Init
-  if(state.quitTime){
-    document.getElementById('lastSmokeInput').value = formatDT(state.quitTime);
-  }
-  // tip
-  document.getElementById('tipText').textContent = tips[Math.floor(Math.random()*tips.length)];
-
-  updateCounter();
-  setInterval(updateCounter, 1000);
-  renderRewards();
-})();
-</script>
+<script src="./app.js"></script>
 </body>
 </html>
