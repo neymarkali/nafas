@@ -1,0 +1,9 @@
+{
+  "appId": "com.nafas.recovery",
+  "appName": "نَفَس - رفيق التعافي",
+  "webDir": "www",
+  "backgroundColor": "#0b1915",
+  "android": {
+    "backgroundColor": "#0b1915"
+  }
+}
