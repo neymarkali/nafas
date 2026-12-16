@@ -1,4 +1,4 @@
-/* Nafas — granular journey override (half-hour / hourly body changes) */
+/* Nafas — granular journey (half-hour / hourly body changes) */
 'use strict';
 
 const GRANULAR_JOURNEY = [
@@ -22,25 +22,13 @@ const GRANULAR_JOURNEY = [
   { at: 90 * 86400 * 1000, title: '90 يوم', desc: 'وظائف الرئة تزداد حتى 10-30%؛ تنفس أسهل وأكثر راحة', icon: '🏆' }
 ];
 
-function renderJourney() {
-  const list = document.querySelector('#journeyList');
-  if (!list) return;
-  const startedAt = (typeof state !== 'undefined' && state.startedAt) ? state.startedAt : null;
-  const elapsed = startedAt ? Date.now() - new Date(startedAt).getTime() : 0;
-  list.innerHTML = GRANULAR_JOURNEY.map(j => {
-    const done = elapsed >= j.at;
-    const cls = done ? 'done' : '';
-    return `<div class="j-item ${cls}">
-      <div class="j-icon">${j.icon}</div>
-      <div class="j-body">
-        <div class="j-title">${j.title}</div>
-        <div class="j-desc">${j.desc}</div>
-      </div>
-      <div class="j-check">${done ? '✓' : ''}</div>
-    </div>`;
-  }).join('');
+// Mutate the original JOURNEY array in place so the existing renderJourney() uses granular data
+try {
+  if (typeof JOURNEY !== 'undefined' && Array.isArray(JOURNEY)) {
+    JOURNEY.length = 0;
+    GRANULAR_JOURNEY.forEach(function (j) { JOURNEY.push(j); });
+  }
+  if (typeof renderJourney === 'function') renderJourney();
+} catch (e) {
+  console.error(e);
 }
-
-// Re-render now and keep rendering via a backup interval
-try { renderJourney(); } catch (e) { console.error(e); }
-setInterval(renderJourney, 60000);
