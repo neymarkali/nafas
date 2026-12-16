@@ -1,25 +1,28 @@
 # نَفَس - رفيق التعافي
 
-تطبيق Android (Capacitor) لمساعدة المستخدم على الإقلاع عن التدخين ومتابعة التعافي.
+تطبيق Android (Capacitor) + PWA لمساعدة المستخدم على الإقلاع عن التدخين ومتابعة التعافي.
 
-## رفع المشروع على GitHub وبناء APK
+## الميزات
+- عدّاد تعافي حي (أيام:ساعات:دقائق:ثواني) مع حلقة تقدم.
+- بطاقة "يحدث في جسمك الآن" مع مؤشر ملموس وشريط تقدم للمحطة التالية.
+- رحلة تعافي (20 دقيقة → 15 سنة) مع 12 محطة.
+- مكافآت مالية: حساب التوفير من السجائر اليومية وسعر العلبة، مكافآت جاهزة + مخصصة، خصم التكلفة عند الاستحقاق.
+- طوارئ الرغبة: تمرين تنفس تفاعلي 60 ثانية (شهيق/زفير).
+- حماية البيانات: تصدير/استيراد JSON + رمز نسخة احتياطية (لا تفقد بياناتك إذا حُذف التطبيق).
+- PWA: قابل للتثبيت ويعمل دون اتصال؛ تحديثات الويب فورية عبر GitHub Pages.
 
-1. أنشئ مستودعاً جديداً على GitHub.
-2. ارفع محتويات هذا المجلد إلى المستودع:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit: Nafas app"
-   git branch -M main
-   git remote add origin https://github.com/<username>/<repo>.git
-   git push -u origin main
-   ```
-3. افتح تبويب **Actions** في مستودع GitHub. سيعمل workflow `Build APK` تلقائياً.
-4. بعد اكتمال البناء، افتح آخر تشغيل (run) وحمّل ملف APK من قسم **Artifacts** باسم `Nafas-App-APK`.
-5. ثبّت ملف `app-debug.apk` على جهاز Android (فعّل "تثبيت من مصادر غير معروفة").
+## بناء APK (GitHub Actions)
+1. ارفع المشروع إلى GitHub (فرع main).
+2. افتح تبويب **Actions** → workflow `Build APK`.
+3. بعد اكتمال البناء، حمّل `Nafas-App-APK` من **Artifacts**.
+4. ثبّت `app-debug.apk` (فعّل "تثبيت من مصادر غير معروفة").
+
+## نسخة الويب (تحديثات فورية)
+- workflow `Deploy Web` ينشر مجلد `www/` إلى GitHub Pages.
+- أي تعديل على `www/` يظهر فوراً في النسخة المنشورة (بدون APK جديد).
 
 ## هيكل المشروع
-
-- `www/` : واجهة الويب (HTML/CSS/JS).
+- `www/` : واجهة الويب (HTML/CSS/JS) + PWA.
+- `scripts/gen-icons.py` : توليد أيقونات Android.
 - `capacitor.config.json` : إعدادات Capacitor.
-- `.github/workflows/build-apk.yml` : بناء APK تلقائياً.
+- `.github/workflows/` : بناء APK + نشر الويب.
