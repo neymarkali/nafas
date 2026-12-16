@@ -44,7 +44,7 @@
     'الرغبة في التدخين تستمر 3-5 دقائق فقط.'
   ];
 
-  const rewardIcons = ['🎯', '☕', '🎬', '📚', '.RUN', '🎵', '🎮', '🌅', 'Cake'.replace('Cake', '🍰')];
+  const rewardIcons = ['🎯', '☕', '🎬', '📚', '.RUN', '🎵', '🎮', '🌅', '🍰'];
 
   let state = loadState();
 
