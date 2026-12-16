@@ -1,0 +1,16 @@
+{
+  "name": "نَفَس - رفيق التعافي",
+  "short_name": "نَفَس",
+  "description": "تطبيق لمساعدة you على الإقلاع عن التدخين ومتابعة التعافي",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07130f",
+  "theme_color": "#07130f",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

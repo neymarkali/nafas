@@ -1,10 +1,11 @@
 {
   "name": "nafas",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "نَفَس - رفيق التعافي",
   "main": "index.js",
   "scripts": {
-    "build": "echo 'Static web app - no build step required'"
+    "build": "echo 'Static web app - no build step required'",
+    "gen:icons": "python3 scripts/gen-icons.py"
   },
   "dependencies": {
     "@capacitor/core": "^6.0.0",
@@ -12,12 +13,16 @@
     "@capacitor/cli": "^6.0.0",
     "@capacitor/local-notifications": "^6.0.0"
   },
+  "devDependencies": {
+    "jimp": "^0.22.12"
+  },
   "keywords": [
     "nafas",
     "recovery",
     "quit-smoking",
     "capacitor",
-    "android"
+    "android",
+    "pwa"
   ],
   "author": "Nafas",
   "license": "MIT"

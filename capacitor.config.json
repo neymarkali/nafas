@@ -2,8 +2,22 @@
   "appId": "com.nafas.recovery",
   "appName": "نَفَس - رفيق التعافي",
   "webDir": "www",
-  "backgroundColor": "#0b1915",
+  "backgroundColor": "#07130f",
   "android": {
-    "backgroundColor": "#0b1915"
+    "backgroundColor": "#07130f",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#07130f",
+      "androidSplashResourceName": "splash",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#07130f"
+    }
   }
 }
